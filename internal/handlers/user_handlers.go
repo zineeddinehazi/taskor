@@ -56,7 +56,7 @@ func CreateUserHandler(pool *pgxpool.Pool) gin.HandlerFunc {
 
 func LoginHandler(pool *pgxpool.Pool, cfg *config.Config) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		var loginRequest models.RegisterRequest
+		var loginRequest models.LoginRequest
 		if err := c.ShouldBindJSON(&loginRequest); err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 			return
