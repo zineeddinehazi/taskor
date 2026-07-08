@@ -98,8 +98,7 @@ func DeleteTask(pool *pgxpool.Pool, id int, userID string) error {
 	defer cancel()
 	querry := `
 		DELETE FROM tasks
-		WHERE id = $1 AND user_id = $2
-		RETURNING id, title, completed, created_at, updated_at;
+		WHERE id = $1 AND user_id = $2;
 	`
 	commandTag, err := pool.Exec(ctx, querry, id, userID)
 	if err != nil {
