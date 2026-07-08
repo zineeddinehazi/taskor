@@ -71,6 +71,24 @@ A robust RESTful API for a task management application built with Go, Gin, and P
     go run ./cmd/api/main.go
     ```
 
+### Running with Docker Compose
+
+No local Go/PostgreSQL/`migrate` install required. Create a `.env.docker` file in the project root (same variables as `.env`, but with `DATABASE_URL` pointing at the `db` service instead of `localhost`):
+
+```
+DATABASE_URL=postgresql://postgres:postgres@db:5432/taskor_api?sslmode=disable
+PORT=8080
+JWT_SECRET=your_jwt_secret
+```
+
+Then start everything (PostgreSQL, migrations, and the API) with:
+
+```sh
+docker compose up -d --build
+```
+
+The API will be available at `http://localhost:8080`.
+
 ## API Endpoints
 
 ### Authentication
